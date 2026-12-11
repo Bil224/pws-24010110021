@@ -1,58 +1,114 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# REST API Province, City, and District
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Identitas Mahasiswa
 
-## About Laravel
+- Nama: Abdul Nabil Qois Marzuqi
+- NIM: 24010110021
+- Mata Kuliah: Pemrograman Web Service
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Deskripsi Proyek
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Proyek ini merupakan implementasi REST API menggunakan Laravel dan MariaDB untuk mengelola data provinsi, kota atau kabupaten, serta kecamatan. API menyediakan operasi untuk menampilkan, menambahkan, memperbarui, dan menghapus data.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Perhitungan Provinsi
 
-## Learning Laravel
+Penentuan provinsi dilakukan berdasarkan dua digit terakhir NIM, yaitu 21.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Rumus perhitungan:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+(21 mod 38) + 1 = 22
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Berdasarkan urutan provinsi yang digunakan dalam tugas, nomor 22 adalah Kalimantan Selatan dengan kode provinsi 63.
 
-## Agentic Development
+## Teknologi yang Digunakan
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Laravel
+- PHP
+- MariaDB
+- REST API
+- Postman untuk pengujian API
+- Git dan GitHub untuk version control
+
+## Daftar Endpoint API
+
+Semua endpoint menggunakan prefix `/api`.
+
+### Province
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/provinces` | Menampilkan daftar provinsi |
+| POST | `/api/provinces` | Menambahkan provinsi |
+| GET | `/api/provinces/{province}` | Menampilkan detail provinsi |
+| PUT/PATCH | `/api/provinces/{province}` | Memperbarui provinsi |
+| DELETE | `/api/provinces/{province}` | Menghapus provinsi |
+
+### City
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/cities` | Menampilkan daftar kota atau kabupaten |
+| POST | `/api/cities` | Menambahkan kota atau kabupaten |
+| GET | `/api/cities/{city}` | Menampilkan detail kota atau kabupaten |
+| PUT/PATCH | `/api/cities/{city}` | Memperbarui kota atau kabupaten |
+| DELETE | `/api/cities/{city}` | Menghapus kota atau kabupaten |
+| GET | `/api/provinces/{province}/cities` | Menampilkan kota atau kabupaten berdasarkan provinsi |
+
+### District
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/districts` | Menampilkan daftar kecamatan |
+| POST | `/api/districts` | Menambahkan kecamatan |
+| GET | `/api/districts/{district}` | Menampilkan detail kecamatan |
+| PUT/PATCH | `/api/districts/{district}` | Memperbarui kecamatan |
+| DELETE | `/api/districts/{district}` | Menghapus kecamatan |
+| GET | `/api/cities/{city}/districts` | Menampilkan kecamatan berdasarkan kota atau kabupaten |
+
+## Fitur
+
+- Validasi data saat penambahan dan pembaruan.
+- Relasi antara provinsi, kota atau kabupaten, dan kecamatan.
+- Pagination untuk daftar data.
+- Pengurutan data berdasarkan kode.
+- Soft delete untuk data yang dihapus.
+- Pencegahan penghapusan provinsi yang masih memiliki kota atau kabupaten.
+- Pencegahan penghapusan kota atau kabupaten yang masih memiliki kecamatan.
+- Respons JSON untuk error data atau endpoint yang tidak ditemukan.
+
+## Cara Menjalankan Proyek
+
+1. Clone repository ini.
+2. Masuk ke folder proyek Laravel.
+3. Instal dependency menggunakan Composer.
+4. Buat database MariaDB dengan nama `webservice-laravel`.
+5. Konfigurasikan koneksi database pada file `.env`.
+6. Jalankan migration dan seeder sesuai konfigurasi proyek.
+7. Jalankan server Laravel.
+
+Perintah untuk instalasi dan menjalankan server:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+php artisan migrate --seed
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+API dapat diakses melalui `http://127.0.0.1:8000/api`.
 
-## Contributing
+## Pengujian API
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Pengujian endpoint dilakukan menggunakan Postman dengan metode HTTP yang sesuai. Pengujian mencakup pengambilan data, penambahan data, pembaruan data, penghapusan data, validasi input, relasi antardata, serta penanganan error.
 
-## Code of Conduct
+Contoh endpoint pengit statusgujian:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- `GET /api/provinces`
+- `GET /api/provinces/9/cities`
+- `GET /api/cities/1/districts`
+- `GET /api/tes` untuk menguji endpoint yang tidak tersedia.
 
-## Security Vulnerabilities
+## Repository
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Source code proyek tersedia di GitHub:
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+https://github.com/Bil224/pws-24010110021.git
