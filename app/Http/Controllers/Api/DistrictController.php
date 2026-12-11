@@ -18,6 +18,15 @@ class DistrictController extends Controller
         return DistrictResource::collection($districts);
     }
 
+    public function byCity(City $city)
+    {
+        $districts = $city->districts()
+            ->orderBy('code')
+            ->paginate(10);
+
+        return DistrictResource::collection($districts);
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([

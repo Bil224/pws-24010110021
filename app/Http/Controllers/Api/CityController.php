@@ -18,6 +18,15 @@ class CityController extends Controller
         return CityResource::collection($cities);
     }
 
+    public function byProvince(Province $province)
+    {
+        $cities = $province->cities()
+            ->orderBy('code')
+            ->paginate(10);
+
+        return CityResource::collection($cities);
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
